@@ -41,6 +41,13 @@ cd ~/tillu && git pull && uv sync --no-dev && uv run --no-dev tillu setup --no-a
 
 Then quit Tillu from the menu bar and open it again. The app itself is not rebuilt, so macOS keeps its permissions.
 
+## Uninstall
+
+1. Quit Tillu from the menu bar.
+2. Delete `~/Applications/Tillu.app`, the `~/tillu` folder, `~/.config/tillu`, and `~/Library/Logs/Tillu`.
+3. In System Settings > Privacy & Security, turn Tillu off under **Screen & System Audio Recording** and **Accessibility**, and remove it from those lists if macOS offers that option. Also remove microphone access if Tillu is listed there.
+4. Optional: remove the downloaded models to reclaim disk space. Ollama models can be removed with `ollama rm <model>`; Hugging Face downloads live in `~/.cache/huggingface/hub`. Only delete model files you no longer use elsewhere.
+
 ## When something is wrong
 
 | Problem | Try |
@@ -49,18 +56,3 @@ Then quit Tillu from the menu bar and open it again. The app itself is not rebui
 | It doesn't hear its name, or wakes by mistake | `uv run tillu hear` shows what it hears without acting. Then change `sensitivity` |
 | It misunderstood or did the wrong thing | *Open logs* in its menu. Each request has a file with what it heard, thought and did |
 | It sees nothing or can't click | Turn it off and on again under both permissions, then reopen it |
-| Control+Space does something else | Set another `hotkey`, or free the shortcut in System Settings > Keyboard |
-| A window called *Device Control and Data Access* or *System & App Protection Override* | That is Accessibility on macOS 27. In the second, choose only Tillu |
-| Bluetooth headphones sound like a phone call | Leave `microphone` empty, so that it uses the Mac's own |
-| Typed words get changed | macOS autocorrect also corrects what Tillu types. Turn it off in the app or in System Settings |
-
-The logs are in `~/Library/Logs/Tillu`. They hold your requests and any text Tillu typed, but no audio and no screenshots.
-Delete them whenever you like.
-
-## From Terminal
-
-```bash
-uv run tillu do "open the Downloads folder"
-```
-
-This uses Terminal's own permissions. Control+C stops it.
